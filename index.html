@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GSM MOBILE FORMATION REPAIR</title>
+  <style>
+    :root {
+      --bg: #070b12;
+      --surface: #101826;
+      --surface-2: #172235;
+      --primary: #f59e0b;
+      --secondary: #38bdf8;
+      --accent: #10b981;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.2);
+    }
+    body.light {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(15, 23, 42, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0 0 80px 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { font-weight: 800; font-size: 1.05rem; color: var(--primary); }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    select, input, button, textarea {
+      font: inherit;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    button { cursor: pointer; font-weight: 600; }
+    .btn-primary { background: var(--primary); color: #090d16; border: none; }
+    .btn-green { background: var(--accent); color: #062016; border: none; }
+    .btn-blue { background: var(--secondary); color: #061826; border: none; }
+    .btn-danger { background: var(--danger); color: #ffffff; border: none; }
+    .container { max-width: 980px; margin: 20px auto; padding: 0 14px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .col { flex: 1 1 240px; }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--primary);
+    }
+    .step-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+    .step-pill {
+      padding: 10px;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      opacity: 0.65;
+    }
+    .step-pill.active { opacity: 1; border-color: var(--primary); background: var(--surface-2); }
+    .module-box { border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-top: 12px; background: var(--surface-2); }
+    .code-box {
+      font-family: monospace;
+      background: #05080f;
+      color: #38bdf8;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px dashed var(--secondary);
+      word-break: break-all;
+    }
+    .hidden { display: none !important; }
+    .msg-ok { color: var(--accent); font-weight: 700; }
+    .msg-err { color: var(--danger); font-weight: 700; }
+    svg.diagram { width: 100%; max-width: 520px; height: auto; border-radius: 10px; background: #0b1220; display: block; margin: 10px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">GSM MOBILE FORMATION REPAIR</div>
+    <div class="controls">
+      <select id="countryLangSelect" onchange="applyRegionLocale()">
+        <option value="TG|fr|FCFA">Togo (Français - FCFA)</option>
+        <option value="BJ|fr|FCFA">Bénin (Français - FCFA)</option>
+        <option value="CI|fr|FCFA">Côte d'Ivoire (Français - FCFA)</option>
+        <option value="ML|fr|FCFA">Mali (Français - FCFA)</option>
+        <option value="BF|fr|FCFA">Burkina Faso (Français - FCFA)</option>
+        <option value="SN|fr|FCFA">Sénégal (Français - FCFA)</option>
+        <option value="GH|en|GHS">Ghana (English - GHS)</option>
+        <option value="INT|en|USD">International (English - USD)</option>
+      </select>
+      <button onclick="toggleTheme()">Thème</button>
+      <button id="headerLogoutBtn" class="hidden" onclick="logoutUser()">Déconnexion</button>
+      <button class="btn-blue" onclick="openDirectorModal()">Espace Directeur</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="step-bar">
+      <div id="pill1" class="step-pill active">1. Inscription / Connexion</div>
+      <div id="pill2" class="step-pill">2. Paiement &amp; Code</div>
+      <div id="pill3" class="step-pill">3. Formation (Modules 1-6)</div>
+    </div>
+
+    <!-- PAGE 1 : INSCRIPTION ET CONNEXION -->
+    <section id="page1" class="card">
+      <span class="badge">ÉTAPE 1 SUR 3</span>
+      <h1 id="welcomeTitle">Bienvenue sur GSM MOBILE FORMATION REPAIR</h1>
+      <p id="welcomeSub">Créez votre compte si vous êtes nouveau, ou connectez-vous directement avec votre nom d'utilisateur et mot de passe.</p>
+
+      <div class="row" style="margin-bottom:14px;">
+        <button id="tabRegisterBtn" class="btn-primary" onclick="switchAuthTab('register')">Créer un compte</button>
+        <button id="tabLoginBtn" onclick="switchAuthTab('login')">Se connecter</button>
+      </div>
+
+      <div id="registerBox">
+        <h3>Inscription</h3>
+        <div class="row">
+          <div class="col"><label>Nom complet / Nom d'utilisateur</label><input id="regUsername" type="text" placeholder="Ex: komla_gsm" style="width:100%;" /></div>
+          <div class="col"><label>Numéro WhatsApp</label><input id="regPhone" type="tel" placeholder="Ex: +228 90 00 00 00" style="width:100%;" /></div>
+          <div class="col"><label>Mot de passe</label><input id="regPassword" type="password" placeholder="Choisir un mot de passe" style="width:100%;" /></div>
+        </div>
+        <div style="margin-top:12px;">
+          <button class="btn-primary" onclick="handleRegister()">Valider l'inscription</button>
+        </div>
+        <p id="regStatus"></p>
+      </div>
+
+      <div id="loginBox" class="hidden">
+        <h3>Connexion (Compte déjà créé)</h3>
+        <div class="row">
+          <div class="col"><label>Nom d'utilisateur</label><input id="loginUsername" type="text" placeholder="Votre nom d'utilisateur" style="width:100%;" /></div>
+          <div class="col"><label>Mot de passe</label><input id="loginPassword" type="password" placeholder="Votre mot de passe" style="width:100%;" /></div>
+        </div>
+        <div style="margin-top:12px;">
+          <button class="btn-green" onclick="handleLogin()">Se connecter</button>
+        </div>
+        <p id="loginStatus"></p>
+      </div>
+    </section>
+
+    <!-- PAGE 2 : PAIEMENT 1000 FCFA ET VALIDATION PAR CODE SECRET -->
+    <section id="page2" class="card hidden">
+      <span class="badge">ÉTAPE 2 SUR 3 — ACTIVATION</span>
+      <h2>Frais d'accès : <span id="feeDisplay">1 000 FCFA</span></h2>
+      <p>Envoyez les frais sur l'un des numéros ci-dessous, entrez votre référence de transaction pour passer en <strong>En attente de paiement</strong>, puis collez le code secret personnel envoyé par le directeur.</p>
+
+      <div class="module-box">
+        <strong>Numéros de dépôt :</strong>
+        <div>• Mixx by Yas / TMoney : <strong>+228 92 73 87 11</strong></div>
+        <div>• Moov Flooz : <strong>+228 96 23 78 40</strong></div>
+        <div>• WhatsApp Directeur : <a href="https://wa.me/message/E45J4SEUMFNSA1" target="_blank" rel="noopener noreferrer">https://wa.me/message/E45J4SEUMFNSA1</a></div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <label><strong>1. Référence ou message de confirmation de paiement</strong></label>
+        <div class="row" style="margin-top:6px;">
+          <input id="paymentRefInput" type="text" placeholder="Ex: TXN-849201 ou confirmation" class="col" />
+          <button class="btn-primary" onclick="submitPaymentPending()">J'ai payé (En attente de paiement)</button>
+        </div>
+        <p id="paymentStatusMsg"></p>
+      </div>
+
+      <div class="module-box" style="margin-top:14px;">
+        <strong>2. Code secret personnel reçu du Directeur :</strong>
+        <div id="userReceivedCodeBox" class="code-box" style="margin:8px 0;">Aucun code reçu pour le moment.</div>
+        <button class="btn-blue" onclick="copyReceivedCode()">Copier le code reçu</button>
+      </div>
+
+      <div style="margin-top:14px;">
+        <label><strong>3. Coller ici le code secret pour activer l'accès complet</strong></label>
+        <div class="row" style="margin-top:6px;">
+          <input id="activationCodeInput" type="text" placeholder="Coller le code envoyé par le directeur" class="col" />
+          <button class="btn-green" onclick="activateWithSecretCode()">Valider mon accès</button>
+          <a class="btn-blue" href="https://wa.me/message/E45J4SEUMFNSA1" target="_blank" rel="noopener noreferrer" style="text-decoration:none; padding:9px 12px; border-radius:8px; font-weight:600;">Contacter le Directeur (WhatsApp)</a>
+        </div>
+        <p id="activationStatusMsg"></p>
+      </div>
+    </section>
+
+    <!-- PAGE 3 : PROGRAMME COMPLET MODULES 1 À 6 -->
+    <section id="page3" class="card hidden">
+      <span class="badge">ÉTAPE 3 SUR 3 — FORMATION ACTIVE</span>
+      <h2>Programme Complet — GSM MOBILE FORMATION REPAIR</h2>
+      <p>Chaque module contient des cours détaillés, des schémas techniques de réparation et un lien/lecteur YouTube dédié à la pratique.</p>
+      <div id="modulesContainer"></div>
+    </section>
+
+    <!-- ESPACE DIRECTEUR -->
+    <section id="directorSection" class="card hidden">
+      <span class="badge">ESPACE DIRECTEUR</span>
+      <h2>Gestion des Utilisateurs &amp; Codes Secrets</h2>
+      <div class="row" style="margin-bottom:12px;">
+        <button onclick="renderDirectorPanel()">Actualiser la liste</button>
+        <a class="btn-green" href="https://wa.me/message/E45J4SEUMFNSA1" target="_blank" rel="noopener noreferrer" style="text-decoration:none; padding:9px 12px; border-radius:8px; font-weight:600;">Ouvrir WhatsApp Directeur</a>
+        <button class="btn-danger" onclick="closeDirectorPanel()">Fermer Espace Directeur</button>
+      </div>
+      <div id="directorUsersList"></div>
+    </section>
+  </div>
+
+  <!-- MODAL CONNEXION DIRECTEUR (SANS MOT DE PASSE AFFICHÉ) -->
+  <div id="directorModal" class="hidden" style="position:fixed; inset:0; background:rgba(0,0,0,0.75); display:flex; align-items:center; justify-content:center; z-index:60; padding:16px;">
+    <div class="card" style="max-width:400px; width:100%; margin:0;">
+      <h3>Accès Directeur</h3>
+      <p>Saisissez le code d'accès directeur pour gérer les inscriptions, paiements et codes secrets.</p>
+      <input id="directorPassInput" type="password" placeholder="Code directeur" style="width:100%; margin-bottom:10px;" />
+      <div class="row">
+        <button class="btn-primary" onclick="verifyDirectorLogin()">Valider</button>
+        <button onclick="closeDirectorModal()">Annuler</button>
+      </div>
+      <p id="directorLoginErr" class="msg-err"></p>
+    </div>
+  </div>
