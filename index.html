@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GSM MOBILE FORMATION REPAIR — Académie Complète de Réparation Mobile</title>
+  <style>
+    :root {
+      --bg: #060a12;
+      --surface: #0e1626;
+      --surface-2: #152136;
+      --surface-3: #1c2c47;
+      --primary: #f59e0b;
+      --primary-2: #fbbf24;
+      --secondary: #38bdf8;
+      --accent: #10b981;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.22);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    body.light {
+      --bg: #eef2f7;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-3: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(15, 23, 42, 0.14);
+      --shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0 0 90px 0;
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.09), transparent 42%), var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #ea580c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #090d16;
+      font-weight: 900;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+    .brand { font-weight: 800; font-size: 0.98rem; letter-spacing: 0.3px; color: var(--text); }
+    .brand-sub { font-size: 0.74rem; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    select, input, button, textarea {
+      font: inherit;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--secondary);
+      outline-offset: 1px;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #090d16; border: none; }
+    .btn-green { background: var(--accent); color: #052016; border: none; }
+    .btn-blue { background: var(--secondary); color: #051826; border: none; }
+    .btn-danger { background: var(--danger); color: #ffffff; border: none; }
+    .btn-dir-mini {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      background: var(--surface-3);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-dir-mini:hover { color: var(--primary); border-color: var(--primary); }
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      padding: 9px 13px;
+      border-radius: 9px;
+      font-weight: 700;
+    }
+    .container { max-width: 1040px; margin: 18px auto; padding: 0 14px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .col { flex: 1 1 220px; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--primary);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .step-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+    .step-pill {
+      padding: 10px 8px;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.83rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      opacity: 0.6;
+    }
+    .step-pill.active {
+      opacity: 1;
+      border-color: var(--primary);
+      background: var(--surface-2);
+      color: var(--primary);
+    }
+    /* DIAPORAMA ATELIER 4 PHOTOS (3 SECONDES) */
+    .slider-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .slide-stage {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #070e1b;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+    .slide-item {
+      display: none;
+      animation: fadeSlide 0.45s ease;
+    }
+    .slide-item.active { display: block; }
+    @keyframes fadeSlide {
+      from { opacity: 0.25; transform: scale(0.99); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .slide-caption {
+      padding: 10px 14px;
+      background: #0b1424;
+      color: #f8fafc;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+    }
+    .slide-dots { display: flex; gap: 6px; }
+    .slide-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #334155;
+      border: none;
+      padding: 0;
+    }
+    .slide-dot.active { background: var(--primary); width: 22px; border-radius: 999px; }
+
+    /* ONGLETS INTERNES COURS / PARAMETRES */
+    .subnav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .module-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+      background: var(--surface-2);
+    }
+    .lesson-chapter {
+      background: var(--surface);
+      border-left: 4px solid var(--secondary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .lesson-chapter h4 {
+      margin: 0 0 6px 0;
+      color: var(--secondary);
+      font-size: 0.98rem;
+    }
+    .lesson-chapter p, .lesson-chapter ul {
+      margin: 6px 0;
+      font-size: 0.92rem;
+    }
+    .step-list { padding-left: 18px; margin: 6px 0; }
+    .step-list li { margin-bottom: 6px; }
+    .code-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: #05080f;
+      color: #38bdf8;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px dashed var(--secondary);
+      word-break: break-all;
+      font-size: 0.92rem;
+    }
+    .hidden { display: none !important; }
+    .msg-ok { color: var(--accent); font-weight: 700; margin-top: 8px; }
+    .msg-err { color: var(--danger); font-weight: 700; margin-top: 8px; }
+    svg.workshop-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 70;
+      padding: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-wrap">
+      <div class="brand-icon">GSM</div>
+      <div>
+        <div class="brand">GSM MOBILE FORMATION REPAIR</div>
+        <div class="brand-sub">Centre Technique • Hardware, Micro-Soudure &amp; Software GSM</div>
+      </div>
+    </div>
+    <div class="controls">
+      <select id="countryLangSelect" aria-label="Pays et devise" onchange="applyRegionLocale()">
+        <option value="TG|fr|FCFA">Togo (FR • FCFA)</option>
+        <option value="BJ|fr|FCFA">Bénin (FR • FCFA)</option>
+        <option value="CI|fr|FCFA">Côte d'Ivoire (FR • FCFA)</option>
+        <option value="ML|fr|FCFA">Mali (FR • FCFA)</option>
+        <option value="BF|fr|FCFA">Burkina Faso (FR • FCFA)</option>
+        <option value="SN|fr|FCFA">Sénégal (FR • FCFA)</option>
+        <option value="GH|en|GHS">Ghana (EN • GHS)</option>
+        <option value="INT|en|USD">International (EN • USD)</option>
+      </select>
+      <button type="button" onclick="toggleTheme()">Clair / Sombre</button>
+      <button type="button" id="headerSettingsBtn" class="hidden" onclick="openStudentSettingsTab()">Paramètres</button>
+      <button type="button" id="headerLogoutBtn" class="btn-danger hidden" onclick="logoutUser()">Déconnexion</button>
+      <button type="button" class="btn-dir-mini" title="D" aria-label="D" onclick="openDirectorModal()">D</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- DIAPORAMA AUTOMATIQUE 4 VISUELS D'ATELIER (3 SECONDES CHACUN) -->
+    <section class="slider-card" aria-label="Galerie Atelier Réparation Mobile">
+      <div class="slider-header">
+        <span class="badge">ATELIER PRATIQUE GSM — APERÇU EN DIRECT</span>
+        <div class="slide-dots" id="sliderDots">
+          <button type="button" class="slide-dot active" onclick="goToSlide(0)" aria-label="Image 1"></button>
+          <button type="button" class="slide-dot" onclick="goToSlide(1)" aria-label="Image 2"></button>
+          <button type="button" class="slide-dot" onclick="goToSlide(2)" aria-label="Image 3"></button>
+          <button type="button" class="slide-dot" onclick="goToSlide(3)" aria-label="Image 4"></button>
+        </div>
+      </div>
+
+      <div class="slide-stage">
+        <!-- SLIDE 1 -->
+        <div class="slide-item active" data-slide="0">
+          <svg class="workshop-svg" viewBox="0 0 800 210" xmlns="http://www.w3.org/2000/svg">
+            <rect width="800" height="210" fill="#07101f"/>
+            <rect x="24" y="22" width="230" height="166" rx="12" fill="#0f1d36" stroke="#38bdf8" stroke-width="2"/>
+            <text x="42" y="52" fill="#38bdf8" font-size="14" font-weight="bold">ALIMENTATION DC</text>
+            <rect x="42" y="66" width="194" height="46" rx="6" fill="#040812" stroke="#1e293b"/>
+            <text x="56" y="96" fill="#10b981" font-size="24" font-family="monospace" font-weight="bold">4.18 V  |  0.42 A</text>
+            <circle cx="72" cy="148" r="16" fill="#ef4444"/><text x="66" y="153" fill="#fff" font-size="13" font-weight="bold">+</text>
+            <circle cx="122" cy="148" r="16" fill="#334155"/><text x="118" y="153" fill="#fff" font-size="14" font-weight="bold">-</text>
+            <text x="152" y="152" fill="#94a3b8" font-size="12">Test Boot</text>
+
+            <rect x="278" y="22" width="244" height="166" rx="12" fill="#0f1d36" stroke="#f59e0b" stroke-width="2"/>
+            <text x="296" y="52" fill="#fbbf24" font-size="14" font-weight="bold">MULTIMÈTRE NUMÉRIQUE</text>
+            <rect x="296" y="66" width="208" height="46" rx="6" fill="#040812"/>
+            <text x="312" y="96" fill="#fbbf24" font-size="23" font-family="monospace" font-weight="bold">0.465 V  (DIODE)</text>
+            <text x="296" y="138" fill="#cbd5e1" font-size="12">• Ligne VPH_PWR / VBAT : Valeur normale</text>
+            <text x="296" y="160" fill="#94a3b8" font-size="12">• 0.000 V = Court-circuit | OL = Ligne coupée</text>
+
+            <rect x="546" y="22" width="230" height="166" rx="12" fill="#0f1d36" stroke="#10b981" stroke-width="2"/>
+            <text x="564" y="52" fill="#10b981" font-size="14" font-weight="bold">DIAGNOSTIC CARTE MÈRE</text>
+            <rect x="572" y="72" width="178" height="94" rx="8" fill="#082f23" stroke="#10b981"/>
+            <rect x="592" y="90" width="44" height="44" rx="4" fill="#1e293b" stroke="#fbbf24"/>
+            <text x="601" y="116" fill="#fbbf24" font-size="11" font-weight="bold">PMIC</text>
+            <rect x="656" y="90" width="68" height="44" rx="4" fill="#1e293b" stroke="#38bdf8"/>
+            <text x="665" y="116" fill="#38bdf8" font-size="11" font-weight="bold">CPU/RAM</text>
+            <text x="592" y="154" fill="#a7f3d0" font-size="11">Contrôle tensions secondaires</text>
+          </svg>
+          <div class="slide-caption">
+            <strong>1/4 — Diagnostic Électronique &amp; Mesure de Tensions</strong>
+            <span>Détection précise des courts-circuits avant toute intervention</span>
+          </div>
+        </div>
+
+        <!-- SLIDE 2 -->
+        <div class="slide-item" data-slide="1">
+          <svg class="workshop-svg" viewBox="0 0 800 210" xmlns="http://www.w3.org/2000/svg">
+            <rect width="800" height="210" fill="#09111e"/>
+            <rect x="26" y="22" width="355" height="166" rx="12" fill="#111e36" stroke="#38bdf8" stroke-width="2"/>
+            <text x="44" y="50" fill="#38bdf8" font-size="14" font-weight="bold">REMPLACEMENT ÉCRANS OLED / LCD &amp; BATTERIES</text>
+            <rect x="48" y="68" width="90" height="104" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+            <rect x="56" y="78" width="74" height="80" rx="4" fill="#0284c7" opacity="0.35"/>
+            <text x="66" y="122" fill="#f8fafc" font-size="11" font-weight="bold">ÉCRAN</text>
+            <rect x="160" y="68" width="198" height="104" rx="8" fill="#0b1526"/>
+            <text x="172" y="92" fill="#f8fafc" font-size="12" font-weight="bold">Protocole Zéro Casse :</text>
+            <text x="172" y="114" fill="#cbd5e1" font-size="11">1. Chauffe plateau 75°C–85°C</text>
+            <text x="172" y="134" fill="#cbd5e1" font-size="11">2. Déconnexion batterie en 1er</text>
+            <text x="172" y="154" fill="#10b981" font-size="11">3. Test tactile/image avant collage</text>
+
+            <rect x="405" y="22" width="369" height="166" rx="12" fill="#111e36" stroke="#10b981" stroke-width="2"/>
+            <text x="424" y="50" fill="#10b981" font-size="14" font-weight="bold">CONNECTEURS DE CHARGE USB-C &amp; NAPPES FPC</text>
+            <rect x="424" y="68" width="330" height="104" rx="8" fill="#0b1526"/>
+            <text x="438" y="92" fill="#fbbf24" font-size="12" font-weight="bold">Vérification Ligne de Charge :</text>
+            <text x="438" y="114" fill="#cbd5e1" font-size="11">• VBUS 5.0V / Fast Charge 9.0V sur broches port</text>
+            <text x="438" y="134" fill="#cbd5e1" font-size="11">• Lignes Data D+ / D- &amp; CC1 / CC2 intactes</text>
+            <text x="438" y="154" fill="#38bdf8" font-size="11">• Soudure propre des pattes de maintien châssis</text>
+          </svg>
+          <div class="slide-caption">
+            <strong>2/4 — Remplacement Hardware : Écrans, Batteries &amp; Connecteurs</strong>
+            <span>Montage propre, étanchéité et contrôle qualité complet</span>
+          </div>
+        </div>
+
+        <!-- SLIDE 3 -->
+        <div class="slide-item" data-slide="2">
+          <svg class="workshop-svg" viewBox="0 0 800 210" xmlns="http://www.w3.org/2000/svg">
+            <rect width="800" height="210" fill="#070d19"/>
+            <rect x="24" y="18" width="752" height="174" rx="12" fill="#111927" stroke="#f59e0b" stroke-width="2"/>
+            <rect x="24" y="18" width="752" height="32" rx="10" fill="#1f2937"/>
+            <text x="40" y="39" fill="#fbbf24" font-size="13" font-weight="bold">LOGICIEL GSM PRO — FRP • FACTORY / FLASH MODE • IMEI (*#06#) • TEST POINT (T.POINT)</text>
+
+            <rect x="40" y="62" width="168" height="114" rx="8" fill="#0b1220" stroke="#38bdf8"/>
+            <text x="52" y="84" fill="#38bdf8" font-size="12" font-weight="bold">FRP REMOVE</text>
+            <text x="52" y="104" fill="#e2e8f0" font-size="11">Marque &amp; CPU</text>
+            <text x="52" y="122" fill="#94a3b8" font-size="10">MTK / Qualcomm / SPD</text>
+            <text x="52" y="142" fill="#10b981" font-size="11">Erase FRP -> OK</text>
+
+            <rect x="224" y="62" width="168" height="114" rx="8" fill="#0b1220" stroke="#f59e0b"/>
+            <text x="236" y="84" fill="#f59e0b" font-size="12" font-weight="bold">FLASH &amp; FACTORY</text>
+            <text x="236" y="104" fill="#e2e8f0" font-size="11">Recovery / Download</text>
+            <text x="236" y="122" fill="#94a3b8" font-size="10">Wipe Data / Firmware</text>
+            <text x="236" y="142" fill="#10b981" font-size="11">Write Flash -> 100%</text>
+
+            <rect x="408" y="62" width="168" height="114" rx="8" fill="#0b1220" stroke="#10b981"/>
+            <text x="420" y="84" fill="#10b981" font-size="12" font-weight="bold">VÉRIF. IMEI</text>
+            <text x="420" y="104" fill="#e2e8f0" font-size="11">Clavier : *#06#</text>
+            <text x="420" y="122" fill="#94a3b8" font-size="10">Contrôle 15 chiffres</text>
+            <text x="420" y="142" fill="#10b981" font-size="11">Baseband &amp; SIM OK</text>
+
+            <rect x="592" y="62" width="168" height="114" rx="8" fill="#0b1220" stroke="#ef4444"/>
+            <text x="604" y="84" fill="#f87171" font-size="12" font-weight="bold">TEST POINT</text>
+            <text x="604" y="104" fill="#e2e8f0" font-size="11">Pince CLK/EDL + GND</text>
+            <text x="604" y="122" fill="#94a3b8" font-size="10">Port COM BROM/9008</text>
+            <text x="604" y="142" fill="#10b981" font-size="11">Connexion forcée OK</text>
+          </svg>
+          <div class="slide-caption">
+            <strong>3/4 — Déblocage Logiciel, FRP, Flash, IMEI &amp; Test Point</strong>
+            <span>Procédures détaillées bouton par bouton pour chaque processeur</span>
+          </div>
+        </div>
+
+        <!-- SLIDE 4 -->
+        <div class="slide-item" data-slide="3">
+          <svg class="workshop-svg" viewBox="0 0 800 210" xmlns="http://www.w3.org/2000/svg">
+            <rect width="800" height="210" fill="#07111c"/>
+            <rect x="24" y="22" width="365" height="166" rx="12" fill="#0f1d34" stroke="#f59e0b" stroke-width="2"/>
+            <text x="42" y="50" fill="#fbbf24" font-size="14" font-weight="bold">MICRO-SOUDURE CMS &amp; JUMPERS SOUS MICROSCOPE</text>
+            <text x="42" y="78" fill="#e2e8f0" font-size="12">• Station air chaud : 340°C–380°C (selon composant)</text>
+            <text x="42" y="102" fill="#e2e8f0" font-size="12">• Reprise de piste arrachée avec fil émaillé 0.02 mm</text>
+            <text x="42" y="126" fill="#e2e8f0" font-size="12">• Protection isolante par vernis UV vert</text>
+            <text x="42" y="150" fill="#10b981" font-size="12">• Rebillage IC (PMIC, Audio IC, Charging IC)</text>
+
+            <rect x="411" y="22" width="365" height="166" rx="12" fill="#0f1d34" stroke="#10b981" stroke-width="2"/>
+            <text x="430" y="50" fill="#10b981" font-size="14" font-weight="bold">GESTION RENTABLE D'UN ATELIER GSM</text>
+            <text x="430" y="78" fill="#e2e8f0" font-size="12">• Fiche de dépôt client &amp; diagnostic transparent</text>
+            <text x="430" y="102" fill="#e2e8f0" font-size="12">• Calcul des marges pièces + main-d'œuvre</text>
+            <text x="430" y="126" fill="#e2e8f0" font-size="12">• Gestion de stock stratégique sans rupture</text>
+            <text x="430" y="150" fill="#38bdf8" font-size="12">• Fidélisation client &amp; suivi WhatsApp Pro</text>
+          </svg>
+          <div class="slide-caption">
+            <strong>4/4 — Micro-Soudure Avancée &amp; Gestion d'Atelier Professionnel</strong>
+            <span>De l'apprentissage complet jusqu'à l'ouverture de votre boutique</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="step-bar">
+      <div id="pill1" class="step-pill active">1. Inscription / Connexion</div>
+      <div id="pill2" class="step-pill">2. Paiement &amp; Code Secret</div>
+      <div id="pill3" class="step-pill">3. Formation Complète (A à Z)</div>
+    </div>
+
+    <!-- ÉTAPE 1 : INSCRIPTION ET CONNEXION -->
+    <section id="page1" class="card">
+      <span class="badge">ÉTAPE 1 SUR 3 — ACCÈS ÉTUDIANT</span>
+      <h1 style="margin:10px 0 6px 0; font-size:1.45rem;">Bienvenue sur GSM MOBILE FORMATION REPAIR</h1>
+      <p style="margin:0; color:var(--muted);">Inscrivez-vous pour démarrer votre formation complète en réparation mobile, ou connectez-vous directement si vous avez déjà créé votre compte.</p>
+
+      <div class="row" style="margin-top:16px; margin-bottom:14px;">
+        <button type="button" id="tabRegisterBtn" class="btn-primary" onclick="switchAuthTab('register')">Nouvelle inscription</button>
+        <button type="button" id="tabLoginBtn" onclick="switchAuthTab('login')">Déjà inscrit ? Se connecter</button>
+      </div>
+
+      <div id="registerBox" class="module-box">
+        <h2 style="margin:0 0 10px 0; font-size:1.1rem;">Créer un compte apprenti</h2>
+        <div class="row">
+          <div class="col">
+            <label for="regUsername">Nom complet ou pseudo</label>
+            <input id="regUsername" type="text" placeholder="Ex: komla_gsm" style="width:100%; margin-top:4px;" />
+          </div>
+          <div class="col">
+            <label for="regPhone">Numéro WhatsApp</label>
+            <input id="regPhone" type="tel" placeholder="Ex: +228 90 00 00 00" style="width:100%; margin-top:4px;" />
+          </div>
+          <div class="col">
+            <label for="regPassword">Mot de passe</label>
+            <input id="regPassword" type="password" placeholder="Choisissez un mot de passe" style="width:100%; margin-top:4px;" />
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <button type="button" class="btn-primary" onclick="handleRegister()">Valider l'inscription</button>
+        </div>
+        <p id="regStatus"></p>
+      </div>
+
+      <div id="loginBox" class="module-box hidden">
+        <h2 style="margin:0 0 10px 0; font-size:1.1rem;">Connexion à votre compte</h2>
+        <div class="row">
+          <div class="col">
+            <label for="loginUsername">Nom complet ou pseudo</label>
+            <input id="loginUsername" type="text" placeholder="Votre nom ou pseudo" style="width:100%; margin-top:4px;" />
+          </div>
+          <div class="col">
+            <label for="loginPassword">Mot de passe</label>
+            <input id="loginPassword" type="password" placeholder="Votre mot de passe" style="width:100%; margin-top:4px;" />
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <button type="button" class="btn-green" onclick="handleLogin()">Se connecter</button>
+        </div>
+        <p id="loginStatus"></p>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 2 : PAIEMENT 1 000 FCFA & VALIDATION PAR CODE SECRET -->
+    <section id="page2" class="card hidden">
+      <div class="subnav-tabs">
+        <button type="button" class="btn-primary" onclick="showStep2Main()">Paiement &amp; Activation</button>
+        <button type="button" onclick="openStudentSettingsTab()">Paramètres du compte</button>
+      </div>
+
+      <div id="step2MainContent">
+        <span class="badge">ÉTAPE 2 SUR 3 — ACTIVATION DE LA FORMATION</span>
+        <h2 style="margin:10px 0 6px 0;">Frais d'accès complet : <span id="feeDisplay" style="color:var(--primary);">1 000 FCFA</span></h2>
+        <p style="margin:0; color:var(--muted);">Envoyez les frais sur l'un des numéros officiels ci-dessous, validez votre référence pour passer en <strong>En attente de paiement</strong>, puis copiez-collez le code secret envoyé par le directeur.</p>
+
+        <div class="module-box">
+          <strong>Numéros officiels de dépôt :</strong>
+          <div style="margin-top:6px;">• Mixx by Yas / TMoney : <strong>+228 92 73 87 11</strong></div>
+          <div>• Moov Flooz : <strong>+228 96 23 78 40</strong></div>
+          <div style="margin-top:10px;">
+            <a class="btn-link btn-green" href="https://wa.me/message/E45J4SEUMFNSA1" target="_blank" rel="noopener noreferrer">Contacter le Directeur sur WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="module-box">
+          <label for="paymentRefInput"><strong>1. Référence ou message de confirmation de paiement</strong></label>
+          <div class="row" style="margin-top:8px;">
+            <input id="paymentRefInput" type="text" placeholder="Ex: Référence transaction" class="col" />
+            <button type="button" class="btn-primary" onclick="submitPaymentPending()">Valider mon paiement (En attente de paiement)</button>
+          </div>
+          <p id="paymentStatusMsg"></p>
+        </div>
+
+        <div class="module-box">
+          <strong>2. Code secret personnel envoyé par le Directeur :</strong>
+          <div id="userReceivedCodeBox" class="code-box" style="margin:8px 0;">Aucun code reçu pour le moment.</div>
+          <div class="row">
+            <button type="button" class="btn-blue" onclick="copyReceivedCode()">Copier &amp; Coller le code reçu</button>
+            <a class="btn-link btn-green" href="https://wa.me/message/E45J4SEUMFNSA1" target="_blank" rel="noopener noreferrer">Discuter sur WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="module-box">
+          <label for="activationCodeInput"><strong>3. Coller le code secret pour débloquer les 6 modules</strong></label>
+          <div class="row" style="margin-top:8px;">
+            <input id="activationCodeInput" type="text" placeholder="Coller ici le code secret" class="col" />
+            <button type="button" class="btn-green" onclick="activateWithSecretCode()">Activer mon compte</button>
+          </div>
+          <p id="activationStatusMsg"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 3 : PROGRAMME COMPLET MODULES 1 À 6 + ONGLET PARAMÈTRES -->
+    <section id="page3" class="card hidden">
+      <div class="subnav-tabs">
+        <button type="button" id="tabCoursesBtn" class="btn-primary" onclick="switchStep3Tab('courses')">Tous les Cours (Modules 1 à 6)</button>
+        <button type="button" id="tabSettingsBtn" onclick="switchStep3Tab('settings')">Paramètres &amp; Profil</button>
+        <a class="btn-link btn-green" href="https://wa.me/message/E45J4SEUMFNSA1" target="_blank" rel="noopener noreferrer">Assistance WhatsApp</a>
+      </div>
+
+      <div id="coursesPanel">
+        <span class="badge">ÉTAPE 3 SUR 3 — FORMATION COMPLÈTE DE A À Z</span>
+        <h2 style="margin:10px 0 6px 0;">Programme Intégral — GSM MOBILE FORMATION REPAIR</h2>
+        <p style="margin:0; color:var(--muted);">Prenez le temps de lire chaque chapitre technique en détail avant de visionner les démonstrations pratiques YouTube correspondantes.</p>
+
+        <div class="row" style="margin-top:12px;">
+          <button type="button" onclick="filterModuleView('all')">Afficher tous les modules (1-6)</button>
+          <button type="button" onclick="filterModuleView(1)">M1 Électricité</button>
+          <button type="button" onclick="filterModuleView(2)">M2 Diagnostic</button>
+          <button type="button" onclick="filterModuleView(3)">M3 Hardware</button>
+          <button type="button" onclick="filterModuleView(4)">M4 Flash/FRP/IMEI</button>
+          <button type="button" onclick="filterModuleView(5)">M5 Micro-Soudure</button>
+          <button type="button" onclick="filterModuleView(6)">M6 Atelier</button>
+        </div>
+
+        <div id="modulesContainer"></div>
+      </div>
+
+      <div id="studentSettingsPanel" class="hidden">
+        <span class="badge">PARAMÈTRES DU COMPTE APPRENTI</span>
+        <h2 style="margin:10px 0 6px 0;">Modifier mes informations personnelles</h2>
+        <p style="margin:0 0 12px 0; color:var(--muted);">Mettez à jour votre nom/pseudo, votre numéro WhatsApp ou votre mot de passe.</p>
+
+        <div class="module-box">
+          <div class="row">
+            <div class="col">
+              <label for="setUsername">Nom complet ou pseudo</label>
+              <input id="setUsername" type="text" style="width:100%; margin-top:4px;" />
+            </div>
+            <div class="col">
+              <label for="setPhone">Numéro WhatsApp</label>
+              <input id="setPhone" type="tel" style="width:100%; margin-top:4px;" />
+            </div>
+            <div class="col">
+              <label for="setPassword">Nouveau mot de passe</label>
+              <input id="setPassword" type="text" placeholder="Saisir un nouveau mot de passe" style="width:100%; margin-top:4px;" />
+            </div>
+          </div>
+          <div style="margin-top:14px;">
+            <button type="button" class="btn-primary" onclick="saveStudentSettings()">Enregistrer mes modifications</button>
+          </div>
+          <p id="settingsSaveMsg"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANNEAU DIRECTEUR (OUVERT VIA LE PETIT ONGLET 'D') -->
+    <section id="directorSection" class="card hidden">
+      <span class="badge">ADMINISTRATION DIRECTEUR</span>
+      <h2 style="margin:10px 0 6px 0;">Gestion Complète des Apprenants, Mots de Passe &amp; Codes Secrets</h2>
+      <p style="margin:0 0 12px 0; color:var(--muted);">Gérez les comptes en attente de paiement, envoyez le code secret personnel à chaque apprenant, modifiez un mot de passe oublié ou activez/suspendez un accès.</p>
+
+      <div class="module-box" style="margin-bottom:14px;">
+        <strong>Paramètres de sécurité Directeur :</strong>
+        <div class="row" style="margin-top:8px;">
+          <input id="newDirectorCodeInput" type="text" placeholder="Nouveau code d'accès directeur" class="col" />
+          <button type="button" class="btn-blue" onclick="updateDirectorAccessCode()">Modifier le code directeur</button>
+        </div>
+        <p id="dirCodeUpdateMsg"></p>
+      </div>
+
+      <div class="row" style="margin-bottom:14px;">
+        <button type="button" onclick="renderDirectorPanel()">Actualiser la liste</button>
+        <a class="btn-link btn-green" href="https://wa.me/message/E45J4SEUMFNSA1" target="_blank" rel="noopener noreferrer">Ouvrir WhatsApp Directeur</a>
+        <button type="button" class="btn-danger" onclick="closeDirectorPanel()">Fermer</button>
+      </div>
+      <div id="directorUsersList"></div>
+    </section>
+  </main>
+
+  <!-- MODAL CONNEXION DIRECTEUR (SANS AFFICHER LE CODE) -->
+  <div id="directorModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="dirModalTitle">
+    <div class="card" style="max-width:400px; width:100%; margin:0;">
+      <h3 id="dirModalTitle" style="margin:0 0 8px 0;">Accès Réservé (D)</h3>
+      <p style="margin:0 0 12px 0; color:var(--muted);">Saisissez votre clé d'accès pour ouvrir le panneau de gestion.</p>
+      <input id="directorPassInput" type="password" placeholder="Clé d'accès" style="width:100%; margin-bottom:12px;" />
+      <div class="row">
+        <button type="button" class="btn-primary" onclick="verifyDirectorLogin()">Valider</button>
+        <button type="button" onclick="closeDirectorModal()">Annuler</button>
+      </div>
+      <p id="directorLoginErr" class="msg-err"></p>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "gsm_mobile_formation_repair_full_az_v2";
+    const DEFAULT_DIRECTOR_CODE = "CLAUDE2026";
+
+    const FULL_CURRICULUM = [
+      {
+        id: 1,
+        title: "MODULE 1 — Fondamentaux Électriques, Multimètre & Sécurité d'Atelier (De A à Z)",
+        diagram: "power",
+        chapters: [
+          {
+            heading: "Chapitre 1.1 — Architecture électrique d'un smartphone moderne",
+            body: "Un téléphone portable fonctionne grâce à une batterie Lithium-Ion ou Lithium-Polymère dont la tension nominale est comprise entre 3.7V et 3.85V (et jusqu'à 4.2V–4.45V lorsqu'elle est chargée à 100%). En dessous de 3.2V–3.4V, le circuit de gestion d'alimentation (PMIC) bloque volontairement le démarrage pour protéger la cellule : c'est pourquoi un téléphone resté longtemps déchargé ne s'allume pas immédiatement au branchement.",
+            steps: [
+              "VBUS (5.0V en charge normale, 9.0V ou 12V en charge rapide) : tension provenant du chargeur via le port USB-C / Micro-USB / Lightning.",
+              "VBAT : tension directe de la batterie vers le circuit de charge (Charging IC).",
+              "VPH_PWR / VDD_MAIN / PP_VDD_MAIN : ligne principale d'alimentation distribuée à travers toute la carte mère vers le PMIC, l'amplificateur réseau (PA), le rétroéclairage et les circuits secondaires.",
+              "Buck & LDO (tensions secondaires générées par le PMIC) : 1.8V, 1.2V, 0.8V qui alimentent le processeur (CPU), la mémoire (RAM / UFS / eMMC) et les capteurs."
+            ]
+          },
+          {
+            heading: "Chapitre 1.2 — Maîtrise complète du multimètre numérique",
+            body: "Le multimètre est l'outil de diagnostic numéro 1 du technicien GSM. Avant d'ouvrir ou de chauffer un composant, trois modes permettent de localiser 80% des pannes :",
+            steps: [
+              "Mode Voltmètre Continu (DCV 20V) : pointe noire sur la masse métallique (blindage ou GND) et pointe rouge sur le point de test. Permet de vérifier si le 5V arrive au connecteur de charge et si la batterie délivre au moins 3.7V.",
+              "Mode Continuité (Bip sonore) : sert à vérifier qu'une piste, une bobine ou un fusible n'est pas coupé. Attention : un bip vers la masse sur un condensateur peut être normal sur une ligne CPU à très faible impédance — toujours confirmer en mode diode.",
+              "Mode Diode (Chute de tension) : méthode professionnelle de référence. Pointe ROUGE sur la masse (GND) et pointe NOIRE sur la ligne à tester. Une ligne saine affiche généralement entre 0.250V et 0.750V ; 0.000V à 0.015V indique un court-circuit franc ; 'OL' (Open Line) indique une ligne coupée."
+            ]
+          },
+          {
+            heading: "Chapitre 1.3 — Diagnostic au bloc d'alimentation stabilisée (DC Power Supply)",
+            body: "Brancher la carte mère sur une alimentation stabilisée réglée sur 4.0V (limitation de courant à 2A ou 3A) permet de lire le comportement exact du téléphone sans batterie :",
+            steps: [
+              "Consommation avant appui sur le bouton Power (0.000 A) : état normal au repos.",
+              "Consommation élevée dès le branchement (ex. 0.50A à 2.00A avant appui Power) : court-circuit primaire sur VBAT ou VPH_PWR (souvent un condensateur céramique en court-circuit ou le circuit de charge).",
+              "Appui sur Power -> courant bloqué autour de 0.05A–0.09A et retombe à 0 : problème de communication CPU/RAM, horloge 19.2MHz/32kHz ou firmware corrompu.",
+              "Appui sur Power -> monte entre 0.15A et 0.65A avec variations dynamiques : le téléphone démarre normalement (vérifier alors l'écran/rétroéclairage si l'affichage reste noir)."
+            ]
+          },
+          {
+            heading: "Chapitre 1.4 — Protection antistatique (ESD) et sécurité chimique/thermique",
+            body: "Une décharge électrostatique invisible de 100V suffit à détruire un circuit intégré sensible. Travaillez toujours sur un tapis antistatique relié à la terre, débranchez systématiquement la batterie avant toute manipulation de nappe, protégez les caméras de la poussière et des vapeurs de flux, et utilisez un extracteur de fumée lors des soudures."
+          }
+        ],
+        youtube: "https://www.youtube.com/results?search_query=cours+complet+reparation+telephone+multimetre+alimentation+stabilisee"
+      },
+      {
+        id: 2,
+        title: "MODULE 2 — Diagnostic Avancé : Démarrage, Charge, Affichage, Réseau & Audio",
+        diagram: "diag",
+        chapters: [
+          {
+            heading: "Chapitre 2.1 — Protocole méthodique pour un téléphone qui ne s'allume pas",
+            body: "Ne jamais chauffer une carte mère au hasard. Suivez cet ordre précis à chaque réception :",
+            steps: [
+              "Étape 1 : Inspection visuelle sous loupe ou microscope (traces d'oxydation/eau, chocs, connecteurs tordus, composants brûlés).",
+              "Étape 2 : Mesure de la tension batterie (si < 3.5V, réveiller la batterie avec l'alimentation stabilisée pendant 5 à 10 minutes).",
+              "Étape 3 : Test sur alimentation DC (observer le courant avant appui Power, pendant l'appui Power, et après relâchement).",
+              "Étape 4 : Branchement au PC par câble USB : si le PC détecte un port Qualcomm HS-USB QDLoader 9008 ou MediaTek USB Port sans image à l'écran, la carte mère vit mais le logiciel ou la mémoire eMMC/UFS est en cause."
+            ]
+          },
+          {
+            heading: "Chapitre 2.2 — Pannes de charge (Ne charge pas, charge lente, fausse charge, erreur température)",
+            body: "Le circuit de charge implique le port USB, la nappe inférieure (sub-board), la nappe de liaison et le Charging IC sur la carte mère :",
+            steps: [
+              "Nettoyer d'abord les peluches tassées au fond du port USB-C / Lightning avec une pince fine non conductrice.",
+              "Tester avec un testeur USB Ampèremètre : un téléphone sain consomme généralement entre 1.0A et 2.4A (5V ou 9V). S'il reste bloqué à 0.00A ou 0.10A, mesurer le 5V en sortie du connecteur de charge.",
+              "Fausse charge (l'éclair s'affiche mais le pourcentage baisse) : vérifier la continuité de la ligne de charge jusqu'à la batterie et le circuit Charging IC / MOSFET de charge.",
+              "Message 'Température batterie trop basse/élevée' : contrôler les lignes thermistance (BAT_THERM / NTC) et les résistances de rappel associées."
+            ]
+          },
+          {
+            heading: "Chapitre 2.3 — Pannes d'affichage (Écran noir, pas de rétroéclairage, tactile bloqué)",
+            body: "Il faut toujours distinguer l'image (LCD/OLED) du rétroéclairage (Backlight) :",
+            steps: [
+              "Éclairer l'écran allumé avec une lampe torche inclinée : si vous apercevez faiblement le logo ou les icônes, l'image fonctionne mais le circuit de rétroéclairage (diode Schottky, bobine boost, condensateur haute tension ou nappe) est défaillant.",
+              "Vérifier l'état des broches du connecteur FPC d'écran et mesurer en mode diode chaque ligne MIPI (filtres EMI) autour du connecteur.",
+              "Tactile qui ne répond pas : tester un écran neuf connu bon avant de diagnostiquer le contrôleur tactile ou ses lignes d'alimentation 1.8V / 3.0V."
+            ]
+          },
+          {
+            heading: "Chapitre 2.4 — Pannes réseau (Aucun service, Appel d'urgence uniquement, Wi-Fi/Bluetooth)",
+            body: "Un défaut réseau peut être matériel ou logiciel. Commencez par vérifier la présence de la bande de base (Paramètres -> À propos -> Version de bande de base) et l'IMEI (*#06#). Si la bande de base est 'Inconnue', le problème vient du modem/PMIC RF ou du logiciel. Si l'IMEI est présent mais le signal reste nul, contrôler le câble coaxial d'antenne, le commutateur d'antenne et l'amplificateur de puissance RF (PA)."
+          }
+        ],
+        youtube: "https://www.youtube.com/results?search_query=diagnostic+panne+charge+affichage+reseau+smartphone+reparation"
+      },
+      {
+        id: 3,
+        title: "MODULE 3 — Hardware : Remplacement d'Écrans, Batteries, Connecteurs & Châssis",
+        diagram: "hardware",
+        chapters: [
+          {
+            heading: "Chapitre 3.1 — Ouverture sécurisée et remplacement d'écran (LCD & OLED)",
+            body: "Le remplacement d'écran est la prestation la plus fréquente en atelier. Une méthode rigoureuse évite de casser la vitre arrière ou de déchirer la nappe d'empreinte :",
+            steps: [
+              "Éteindre le téléphone et retirer impérativement le tiroir SIM avant toute ouverture.",
+              "Chauffer le contour (vitre arrière ou écran selon l'architecture du modèle) sur plateau chauffant entre 75°C et 85°C pendant 2 à 3 minutes.",
+              "Utiliser une ventouse et un médiator fin en plastique avec quelques gouttes d'alcool isopropylique 99% uniquement sur les bords (ne jamais insérer profondément près des nappes).",
+              "Dévisser les plaques de blindage, déconnecter la batterie en premier, puis déconnecter l'ancien écran.",
+              "Nettoyer minutieusement tout le cadre (anciens morceaux de verre et colle) afin que le nouvel écran repose parfaitement à plat sans point de pression.",
+              "Connecter le nouvel écran et la batterie SANS coller, allumer le téléphone, tester toute la surface tactile (glisser une icône sur tous les coins), la luminosité et les capteurs, puis coller proprement avec de la colle B-7000 / T-7000 ou joints adhésifs prédécoupés."
+            ]
+          },
+          {
+            heading: "Chapitre 3.2 — Remplacement sécurisé des batteries Lithium",
+            body: "Une batterie lithium percée ou pliée peut s'enflammer instantanément. Ne jamais utiliser d'objet métallique pointu sous une batterie. Utiliser les languettes adhésives d'origine ou verser quelques gouttes d'alcool isopropylique sous la batterie pour dissoudre l'adhésif, soulever doucement avec une spatule en plastique large, vérifier que le fond du châssis est lisse, installer la nouvelle batterie et vérifier le cycle de charge."
+          },
+          {
+            heading: "Chapitre 3.3 — Remplacement des connecteurs de charge, micros, haut-parleurs et caméras",
+            body: "Sur de nombreux smartphones Android, le connecteur de charge est monté sur une plaquette secondaire (sub-board). Vous pouvez soit remplacer la plaquette complète d'origine, soit dessouder uniquement le port USB-C/Micro-USB à l'air chaud (350°C–370°C avec flux), nettoyer les pastilles à la tresse à dessouder, souder le nouveau connecteur et renforcer les pattes latérales au fer."
+          },
+          {
+            heading: "Chapitre 3.4 — Liste de contrôle qualité avant livraison au client",
+            body: "Avant de refermer définitivement l'appareil et d'encaisser la prestation, valider systématiquement : 1) Allumage/Extinction et boutons Volume/Power, 2) Charge rapide et reconnaissance câble PC, 3) Appel test (micro, écouteur interne, haut-parleur mains-libres, capteur de proximité), 4) Réseau mobile 4G/5G, Wi-Fi et Bluetooth, 5) Caméras avant/arrière et flash, 6) Empreinte digitale / FaceID."
+          }
+        ],
+        youtube: "https://www.youtube.com/results?search_query=remplacement+ecran+batterie+connecteur+charge+telephone+tutoriel"
+      },
+      {
+        id: 4,
+        title: "MODULE 4 — Logiciel Pro : Enlever FRP, Factory / Flash Mode, IMEI & Test Point (T.POINT)",
+        diagram: "flash",
+        chapters: [
+          {
+            heading: "Chapitre 4.1 — Procédure complète pas-à-pas pour enlever FRP (Compte Google)",
+            body: "La protection FRP (Factory Reset Protection) bloque le téléphone après une réinitialisation lorsque le propriétaire a oublié son ancien compte Google. Voici exactement où appuyer et comment procéder :",
+            steps: [
+              "1. Identifier l'appareil : relever la marque exacte, le modèle commercial/technique (ex. SM-A145F, Redmi Note 12, Tecno Spark 10) et le processeur (MediaTek MTK, Qualcomm Snapdragon, Samsung Exynos, Unisoc/SPD).",
+              "2. Préparer le PC : installer les pilotes USB officiels (Samsung USB Drivers, MediaTek VCOM Drivers, Qualcomm HS-USB 9008, Unisoc Drivers) et désactiver temporairement l'antivirus si votre outil GSM le demande.",
+              "3. Ouvrir votre logiciel de service GSM (ex. UnlockTool, Chimera, SamFw, Hydra) -> cliquer en haut sur l'onglet de la MARQUE du téléphone (ex. SAMSUNG, XIAOMI, TECNO, INFINIX, OPPO, VIVO) ou sur l'onglet du PROCESSEUR (MEDIATEK / QUALCOMM / SPREADTRUM).",
+              "4. Choisir le modèle précis dans la liste de gauche -> cliquer sur l'onglet 'FUNCTIONS' ou 'SECURITY' -> repérer et cliquer sur le bouton '[ERASE FRP]' ou '[REMOVE FRP]'.",
+              "5. Connecter le téléphone selon le mode demandé par l'outil : soit en Mode Appel d'Urgence (*#0*# pour activer ADB sur certains Samsung), soit téléphone éteint en maintenant Vol+ et Vol- tout en branchant le câble USB (mode BROM/EDL).",
+              "6. Patienter pendant l'exécution des lignes de commande à droite jusqu'à l'affichage en vert 'Erasing FRP... OK / Rebooting... OK', débrancher le câble et terminer la configuration initiale sans compte bloqué."
+            ]
+          },
+          {
+            heading: "Chapitre 4.2 — Entrer en Factory Mode, Recovery, Fastboot et Mode Flash",
+            body: "Chaque intervention logicielle nécessite le bon mode de démarrage :",
+            steps: [
+              "Factory Reset / Wipe Data (Enlever schéma/code PIN en effaçant les données) : éteindre complètement le téléphone -> maintenir simultanément [Volume Haut + Power] (ou [Volume Bas + Power] selon la marque) jusqu'au logo -> relâcher Power et garder Volume -> dans le menu Android Recovery, descendre avec Volume Bas sur 'Wipe data / factory reset' -> valider avec Power -> sélectionner 'Factory data reset' -> puis 'Reboot system now'.",
+              "Mode Download / Flash Samsung (Odin / UnlockTool) : téléphone éteint -> maintenir ensemble [Volume Haut + Volume Bas] et brancher immédiatement le câble USB relié au PC -> appuyer une fois sur [Volume Haut] à l'écran bleu 'Warning' pour entrer en Downloading Mode -> charger les fichiers BL, AP, CP, CSC et cliquer sur 'Start / Flash'.",
+              "Mode Fastboot (Xiaomi / Motorola / Pixel) : téléphone éteint -> maintenir [Volume Bas + Power] jusqu'à l'apparition du logo FASTBOOT -> brancher au PC pour vérifier l'état du bootloader ou flasher via Fastboot."
+            ]
+          },
+          {
+            heading: "Chapitre 4.3 — Vérifier et contrôler l'IMEI d'un téléphone",
+            body: "La vérification de l'IMEI est obligatoire à l'entrée en atelier pour s'assurer que le circuit réseau (Baseband) fonctionne et que l'appareil est légitime :",
+            steps: [
+              "Méthode directe rapide : ouvrir l'application Téléphone (clavier d'appel) -> taper exactement *#06# -> le numéro IMEI 1 (et IMEI 2 pour double SIM) ainsi que le numéro de série s'affichent immédiatement à l'écran.",
+              "Méthode via les Réglages : aller dans Paramètres -> À propos du téléphone -> État / Informations IMEI.",
+              "Contrôle physique et légal : comparer l'IMEI affiché à l'écran avec celui gravé sur le tiroir SIM ou le dos du châssis, et vérifier le statut sur un vérificateur IMEI officiel avant toute réparation."
+            ]
+          },
+          {
+            heading: "Chapitre 4.4 — Réaliser le Test Point (T.POINT) sur carte mère",
+            body: "Lorsque le téléphone ne démarre plus, que les boutons Volume sont cassés ou que la sécurité bloque l'accès USB normal (BROM / EDL 9008), le Test Point force le processeur en mode programmation d'usine :",
+            steps: [
+              "1. Démonter le capot arrière du téléphone et débrancher impérativement la nappe de la batterie de la carte mère.",
+              "2. Dans votre logiciel GSM (ex. UnlockTool), cliquer en haut à droite sur le bouton '[T.POINT]' (Test Point), sélectionner la marque et le modèle du téléphone pour afficher la photo exacte de la carte mère indiquant les deux points dorés à relier.",
+              "3. Prendre une pince brucelle métallique fine -> poser une pointe sur la pastille Test Point indiquée et l'autre pointe sur un blindage métallique de masse (GND).",
+              "4. Tout en maintenant le contact avec la pince, brancher le câble USB au PC -> dès que le PC émet le son de connexion USB et que le port COM apparaît (Qualcomm HS-USB QDLoader 9008 ou MediaTek USB Port), retirer immédiatement la pince.",
+              "5. Cliquer sur 'FLASH', 'ERASE FRP' ou 'FORMAT DATA' dans le logiciel : le téléphone reçoit le fichier de démarrage et exécute l'opération."
+            ]
+          }
+        ],
+        youtube: "https://www.youtube.com/results?search_query=unlocktool+frp+remove+test+point+flash+mode+imei+tutoriel"
+      },
+      {
+        id: 5,
+        title: "MODULE 5 — Micro-Soudure Avancée, Composants CMS & Tirage de Pistes (Jumpers)",
+        diagram: "micro",
+        chapters: [
+          {
+            heading: "Chapitre 5.1 — Réglages précis de la station à air chaud et du fer à souder",
+            body: "La réussite en micro-soudure dépend du contrôle de la chaleur, du flux et du temps d'exposition :",
+            steps: [
+              "Fer à souder (panne fine couteau ou courbée) : régler entre 320°C et 360°C pour l'étamage et les fils de jumper, nettoyer régulièrement la panne sur la laine de laiton et toujours l'étamer avant de la reposer.",
+              "Station à air chaud : pour les petits composants CMS (condensateurs, résistances, filtres), régler entre 320°C et 350°C avec un débit d'air faible (20%–35%) afin de ne pas souffler les composants voisins.",
+              "Pour les circuits intégrés (Charging IC, Audio IC, PMIC) : régler entre 360°C et 385°C avec flux pâteux de qualité, chauffer en mouvements circulaires réguliers jusqu'à ce que l'étain fonde (le composant bouge légèrement au toucher de la pince) avant de le soulever verticalement."
+            ]
+          },
+          {
+            heading: "Chapitre 5.2 — Remplacement de connecteurs FPC et composants CMS",
+            body: "Pour remplacer un connecteur FPC plastique sans le faire fondre, chauffer par le dessous de la carte mère si possible ou utiliser de l'alliage basse température (138°C / 183°C) sur les broches, nettoyer les pastilles avec une tresse à dessouder imbibée de flux, aligner le nouveau connecteur au microscope et souder chaque broche proprement."
+          },
+          {
+            heading: "Chapitre 5.3 — Reconstruction de pastilles arrachées et tirage de fil (Jumper)",
+            body: "Si une pastille (pad) est arrachée sur la carte mère, repérer sur le schéma (boardview) où va la piste : gratter délicatement le vernis époxy vert avec une lame de bistouri n°11 pour faire apparaître le cuivre brillant, étamer ce point, souder un fil de cuivre isolé ultra-fin (0.01 mm ou 0.02 mm) jusqu'au composant de destination, puis appliquer du vernis UV et durcir à la lampe UV pendant 30 secondes."
+          },
+          {
+            heading: "Chapitre 5.4 — Détection rapide d'un court-circuit par méthode thermique (Rosin / Caméra)",
+            body: "Lorsqu'une ligne principale (VPH_PWR) est en court-circuit franc (0.000V), appliquer une fine couche de colophane (rosin) blanche sur la zone suspecte avec le fer à souder, puis injecter 1.5V–2.0V (2A) sur la ligne avec l'alimentation stabilisée : le composant fautif chauffe instantanément et fait fondre la colophane en premier, révélant exactement le condensateur ou circuit à remplacer."
+          }
+        ],
+        youtube: "https://www.youtube.com/results?search_query=micro+soudure+carte+mere+telephone+jumper+rosin+court+circuit"
+      },
+      {
+        id: 6,
+        title: "MODULE 6 — Gestion d'Atelier Professionnel, Tarification, Stock & Fidélisation",
+        diagram: "business",
+        chapters: [
+          {
+            heading: "Chapitre 6.1 — Accueil client et fiche de prise en charge sécurisée",
+            body: "Un atelier sérieux protège son image et évite tout litige grâce à une fiche de réception systématique : noter le nom et numéro WhatsApp du client, la marque/modèle, l'IMEI (*#06#), le code d'accès si nécessaire pour les tests après réparation, l'état esthétique (vitre fissurée, châssis rayé, absence de tiroir SIM) et le devis estimatif validé avant intervention."
+          },
+          {
+            heading: "Chapitre 6.2 — Calcul juste des prix et de la rentabilité",
+            body: "Ne fixez jamais vos tarifs au hasard. Calculez chaque prestation selon quatre critères : 1) Prix d'achat réel de la pièce de qualité, 2) Coût des consommables (colle, flux, étain, alcool isopropylique, crédit serveur logiciel), 3) Temps et technicité de l'intervention (un rebillage ou un Test Point complexe vaut plus qu'un simple nettoyage), 4) Marge nette permettant de couvrir le loyer, l'électricité et l'achat de nouveaux outils."
+          },
+          {
+            heading: "Chapitre 6.3 — Gestion intelligente du stock de pièces détachées",
+            body: "Analysez les modèles les plus répandus dans votre ville (Tecno, Infinix, Itel, Samsung Galaxy A, Redmi, iPhone) et maintenez un petit stock permanent de connecteurs de charge, batteries, écrans les plus demandés, films de protection et câbles de qualité. Testez toujours vos pièces auprès du fournisseur avant le montage définitif."
+          },
+          {
+            heading: "Chapitre 6.4 — Service après-vente, garantie et croissance de votre clientèle",
+            body: "Offrez une garantie claire et honnête sur vos réparations (hors casse physique et contact liquide après sortie d'atelier), expliquez avec des mots simples au client ce qui a été réparé sur son appareil, et utilisez WhatsApp professionnel pour prévenir le client dès que son téléphone est prêt : un client satisfait vous recommande spontanément à tout son entourage."
+          }
+        ],
+        youtube: "https://www.youtube.com/results?search_query=ouvrir+gerer+atelier+reparation+telephone+rentable+conseils"
+      }
+    ];
+
+    function getDefaultState() {
+      return {
+        users: [],
+        currentUser: null,
+        theme: "dark",
+        region: "TG|fr|FCFA",
+        directorCode: DEFAULT_DIRECTOR_CODE
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          users: Array.isArray(parsed.users) ? parsed.users : [],
+          currentUser: parsed.currentUser || null,
+          theme: parsed.theme === "light" ? "light" : "dark",
+          region: parsed.region || "TG|fr|FCFA",
+          directorCode: parsed.directorCode || DEFAULT_DIRECTOR_CODE
+        };
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    let state = loadState();
+    let directorUnlocked = false;
+    let activeSlideIndex = 0;
+    let currentModuleFilter = "all";
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    /* DIAPORAMA 4 PHOTOS TOUTES LES 3 SECONDES */
+    function goToSlide(idx) {
+      const slides = document.querySelectorAll(".slide-item");
+      const dots = document.querySelectorAll(".slide-dot");
+      if (!slides.length) return;
+      activeSlideIndex = (idx + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle("active", i === activeSlideIndex));
+      dots.forEach((d, i) => d.classList.toggle("active", i === activeSlideIndex));
+    }
+
+    setInterval(function () {
+      goToSlide(activeSlideIndex + 1);
+    }, 3000);
+
+    function applyTheme() {
+      document.body.classList.toggle("light", state.theme === "light");
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === "light" ? "dark" : "light";
+      applyTheme();
+      saveState();
+    }
+
+    function applyRegionLocale() {
+      const sel = document.getElementById("countryLangSelect");
+      if (sel) state.region = sel.value;
+      const parts = (state.region || "TG|fr|FCFA").split("|");
+      document.documentElement.lang = parts[1] || "fr";
+      const currency = parts[2] || "FCFA";
+      const feeEl = document.getElementById("feeDisplay");
+      if (feeEl) {
+        if (currency === "GHS") feeEl.textContent = "1 000 FCFA (~25 GHS)";
+        else if (currency === "USD") feeEl.textContent = "1 000 FCFA (~$2 USD)";
+        else feeEl.textContent = "1 000 FCFA";
+      }
+      saveState();
+    }
+
+    function switchAuthTab(tab) {
+      const regBox = document.getElementById("registerBox");
+      const loginBox = document.getElementById("loginBox");
+      const regBtn = document.getElementById("tabRegisterBtn");
+      const loginBtn = document.getElementById("tabLoginBtn");
+      if (!regBox || !loginBox) return;
+
+      if (tab === "login") {
+        regBox.classList.add("hidden");
+        loginBox.classList.remove("hidden");
+        loginBtn.className = "btn-primary";
+        regBtn.className = "";
+      } else {
+        loginBox.classList.add("hidden");
+        regBox.classList.remove("hidden");
+        regBtn.className = "btn-primary";
+        loginBtn.className = "";
+      }
+    }
+
+    function getCurrentUser() {
+      if (!state.currentUser) return null;
+      return state.users.find(u => u.username.toLowerCase() === state.currentUser.toLowerCase()) || null;
+    }
+
+    function setStepPills(step) {
+      for (let i = 1; i <= 3; i++) {
+        const el = document.getElementById("pill" + i);
+        if (el) el.classList.toggle("active", i === step);
+      }
+    }
+
+    function handleRegister() {
+      const uEl = document.getElementById("regUsername");
+      const pEl = document.getElementById("regPhone");
+      const pwEl = document.getElementById("regPassword");
+      const statusEl = document.getElementById("regStatus");
+
+      const username = (uEl ? uEl.value : "").trim();
+      const phone = (pEl ? pEl.value : "").trim();
+      const password = pwEl ? pwEl.value : "";
+
+      if (!username || !password) {
+        statusEl.className = "msg-err";
+        statusEl.textContent = "Veuillez remplir votre nom/pseudo et votre mot de passe.";
+        return;
+      }
+
+      if (state.users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+        statusEl.className = "msg-err";
+        statusEl.textContent = "Ce nom d'utilisateur existe déjà. Cliquez sur 'Déjà inscrit ? Se connecter'.";
+        return;
+      }
+
+      state.users.push({
+        username,
+        phone,
+        password,
+        active: false,
+        paymentStatus: "unpaid",
+        paymentRef: "",
+        secretCode: ""
+      });
+      state.currentUser = username;
+      saveState();
+
+      statusEl.className = "msg-ok";
+      statusEl.textContent = "Inscription validée !";
+      renderView();
+      if (directorUnlocked) renderDirectorPanel();
+    }
+
+    function handleLogin() {
+      const uEl = document.getElementById("loginUsername");
+      const pwEl = document.getElementById("loginPassword");
+      const statusEl = document.getElementById("loginStatus");
+
+      const username = (uEl ? uEl.value : "").trim();
+      const password = pwEl ? pwEl.value : "";
+
+      const user = state.users.find(
+        u => u.username.toLowerCase() === username.toLowerCase() && u.password === password
+      );
+
+      if (!user) {
+        statusEl.className = "msg-err";
+        statusEl.textContent = "Nom ou mot de passe incorrect.";
+        return;
+      }
+
+      state.currentUser = user.username;
+      saveState();
+      statusEl.className = "msg-ok";
+      statusEl.textContent = "Connexion réussie.";
+      renderView();
+    }
+
+    function logoutUser() {
+      state.currentUser = null;
+      saveState();
+      renderView();
+    }
+
+    function submitPaymentPending() {
+      const user = getCurrentUser();
+      const refEl = document.getElementById("paymentRefInput");
+      const msgEl = document.getElementById("paymentStatusMsg");
+      if (!user) return;
+
+      const ref = (refEl ? refEl.value : "").trim();
+      if (!ref) {
+        msgEl.className = "msg-err";
+        msgEl.textContent = "Veuillez entrer votre référence ou confirmation de paiement.";
+        return;
+      }
+
+      user.paymentRef = ref;
+      user.paymentStatus = "pending";
+      saveState();
+      syncStep2(user);
+      if (directorUnlocked) renderDirectorPanel();
+    }
+
+    function syncStep2(user) {
+      const refEl = document.getElementById("paymentRefInput");
+      const msgEl = document.getElementById("paymentStatusMsg");
+      const codeBox = document.getElementById("userReceivedCodeBox");
+
+      if (refEl && user.paymentRef) refEl.value = user.paymentRef;
+
+      if (msgEl) {
+        if (user.paymentStatus === "pending") {
+          msgEl.className = "msg-ok";
+          msgEl.textContent = "Statut : En attente de paiement (Réf : " + user.paymentRef + "). Le directeur peut maintenant vous envoyer votre code secret.";
+        } else if (user.paymentStatus === "code_sent") {
+          msgEl.className = "msg-ok";
+          msgEl.textContent = "Code secret envoyé par le directeur ! Copiez-le et collez-le dans la case ci-dessous.";
+        } else {
+          msgEl.className = "";
+          msgEl.textContent = "";
+        }
+      }
+
+      if (codeBox) {
+        codeBox.textContent = user.secretCode ? user.secretCode : "Aucun code reçu pour le moment.";
+      }
+    }
+
+    function copyReceivedCode() {
+      const user = getCurrentUser();
+      const actEl = document.getElementById("activationCodeInput");
+      const msgEl = document.getElementById("activationStatusMsg");
+
+      if (!user || !user.secretCode) {
+        msgEl.className = "msg-err";
+        msgEl.textContent = "Aucun code secret disponible pour le moment.";
+        return;
+      }
+
+      if (actEl) actEl.value = user.secretCode;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(user.secretCode).catch(() => {});
+      }
+      msgEl.className = "msg-ok";
+      msgEl.textContent = "Code copié et collé ! Cliquez sur 'Activer mon compte'.";
+    }
+
+    function activateWithSecretCode() {
+      const user = getCurrentUser();
+      const actEl = document.getElementById("activationCodeInput");
+      const msgEl = document.getElementById("activationStatusMsg");
+      if (!user) return;
+
+      const entered = (actEl ? actEl.value : "").trim();
+      if (!entered || !user.secretCode || entered !== user.secretCode.trim()) {
+        msgEl.className = "msg-err";
+        msgEl.textContent = "Code secret invalide. Vérifiez le code attribué à votre compte.";
+        return;
+      }
+
+      user.active = true;
+      user.paymentStatus = "activated";
+      saveState();
+      renderView();
+      if (directorUnlocked) renderDirectorPanel();
+    }
+
+    /* PARAMÈTRES APPRENTI */
+    function openStudentSettingsTab() {
+      const user = getCurrentUser();
+      if (!user) return;
+      if (user.active) {
+        switchStep3Tab("settings");
+      } else {
+        document.getElementById("page2").classList.add("hidden");
+        document.getElementById("page3").classList.remove("hidden");
+        switchStep3Tab("settings");
+      }
+    }
+
+    function showStep2Main() {
+      renderView();
+    }
+
+    function switchStep3Tab(tab) {
+      const coursesPanel = document.getElementById("coursesPanel");
+      const settingsPanel = document.getElementById("studentSettingsPanel");
+      const cBtn = document.getElementById("tabCoursesBtn");
+      const sBtn = document.getElementById("tabSettingsBtn");
+      const user = getCurrentUser();
+
+      if (tab === "settings" && user) {
+        coursesPanel.classList.add("hidden");
+        settingsPanel.classList.remove("hidden");
+        if (sBtn) sBtn.className = "btn-primary";
+        if (cBtn) cBtn.className = "";
+        document.getElementById("setUsername").value = user.username || "";
+        document.getElementById("setPhone").value = user.phone || "";
+        document.getElementById("setPassword").value = user.password || "";
+        document.getElementById("settingsSaveMsg").textContent = "";
+      } else {
+        settingsPanel.classList.add("hidden");
+        coursesPanel.classList.remove("hidden");
+        if (cBtn) cBtn.className = "btn-primary";
+        if (sBtn) sBtn.className = "";
+        if (user && !user.active) {
+          renderView();
+        }
+      }
+    }
+
+    function saveStudentSettings() {
+      const user = getCurrentUser();
+      const msgEl = document.getElementById("settingsSaveMsg");
+      if (!user) return;
+
+      const newUsername = document.getElementById("setUsername").value.trim();
+      const newPhone = document.getElementById("setPhone").value.trim();
+      const newPassword = document.getElementById("setPassword").value;
+
+      if (!newUsername || !newPassword) {
+        msgEl.className = "msg-err";
+        msgEl.textContent = "Le nom d'utilisateur et le mot de passe ne peuvent pas être vides.";
+        return;
+      }
+
+      const duplicate = state.users.some(
+        u => u !== user && u.username.toLowerCase() === newUsername.toLowerCase()
+      );
+      if (duplicate) {
+        msgEl.className = "msg-err";
+        msgEl.textContent = "Ce nom d'utilisateur est déjà utilisé par un autre compte.";
+        return;
+      }
+
+      user.username = newUsername;
+      user.phone = newPhone;
+      user.password = newPassword;
+      state.currentUser = newUsername;
+      saveState();
+
+      msgEl.className = "msg-ok";
+      msgEl.textContent = "Vos informations personnelles et votre mot de passe ont été mis à jour.";
+      if (directorUnlocked) renderDirectorPanel();
+    }
+
+    function getModuleSvg(type) {
+      if (type === "flash") {
+        return `
+          <svg class="workshop-svg" viewBox="0 0 640 120" xmlns="http://www.w3.org/2000/svg" style="max-width:640px; margin:10px 0; border-radius:10px; border:1px solid rgba(245,158,11,0.35);">
+            <rect width="640" height="120" fill="#08101e"/>
+            <text x="16" y="24" fill="#fbbf24" font-size="11" font-weight="bold">GUIDE VISUEL : FRP REMOVE • FACTORY / FLASH MODE • IMEI (*#06#) • TEST POINT (T.POINT)</text>
+            <rect x="16" y="36" width="142" height="68" rx="7" fill="#13223b" stroke="#38bdf8"/>
+            <text x="24" y="56" fill="#38bdf8" font-size="10" font-weight="bold">1. Marque / CPU</text>
+            <text x="24" y="74" fill="#e2e8f0" font-size="9">MTK / Qualcomm / SPD</text>
+            <text x="24" y="90" fill="#94a3b8" font-size="9">Vérif. IMEI : *#06#</text>
+
+            <rect x="172" y="36" width="142" height="68" rx="7" fill="#13223b" stroke="#ef4444"/>
+            <text x="180" y="56" fill="#f87171" font-size="10" font-weight="bold">2. Mode / Test Point</text>
+            <text x="180" y="74" fill="#e2e8f0" font-size="9">Recovery / Download</text>
+            <text x="180" y="90" fill="#94a3b8" font-size="9">Pince T.Point + GND</text>
+
+            <rect x="328" y="36" width="142" height="68" rx="7" fill="#13223b" stroke="#f59e0b"/>
+            <text x="336" y="56" fill="#f59e0b" font-size="10" font-weight="bold">3. Exécution Outil</text>
+            <text x="336" y="74" fill="#e2e8f0" font-size="9">Erase FRP / Flash</text>
+            <text x="336" y="90" fill="#94a3b8" font-size="9">Port COM détecté</text>
+
+            <rect x="484" y="36" width="140" height="68" rx="7" fill="#13223b" stroke="#10b981"/>
+            <text x="492" y="56" fill="#10b981" font-size="10" font-weight="bold">4. Validation</text>
+            <text x="492" y="74" fill="#e2e8f0" font-size="9">Boot complet OK</text>
+            <text x="492" y="90" fill="#94a3b8" font-size="9">Réseau &amp; Google libre</text>
+          </svg>
+        `;
+      }
+      return `
+        <svg class="workshop-svg" viewBox="0 0 640 105" xmlns="http://www.w3.org/2000/svg" style="max-width:640px; margin:10px 0; border-radius:10px; border:1px solid rgba(16,185,129,0.35);">
+          <rect width="640" height="105" fill="#08101e"/>
+          <text x="16" y="24" fill="#10b981" font-size="11" font-weight="bold">PROTOCOLE D'INTERVENTION EN ATELIER — GSM MOBILE FORMATION REPAIR</text>
+          <rect x="16" y="35" width="194" height="54" rx="7" fill="#13223b" stroke="#38bdf8"/>
+          <text x="26" y="56" fill="#f8fafc" font-size="10" font-weight="bold">1. Diagnostic &amp; Mesures</text>
+          <text x="26" y="74" fill="#94a3b8" font-size="9">Multimètre, alimentation &amp; observation</text>
+
+          <rect x="223" y="35" width="194" height="54" rx="7" fill="#13223b" stroke="#f59e0b"/>
+          <text x="233" y="56" fill="#f8fafc" font-size="10" font-weight="bold">2. Réparation Technique</text>
+          <text x="233" y="74" fill="#94a3b8" font-size="9">Pièce neuve, soudure ou logiciel</text>
+
+          <rect x="430" y="35" width="194" height="54" rx="7" fill="#13223b" stroke="#10b981"/>
+          <text x="440" y="56" fill="#f8fafc" font-size="10" font-weight="bold">3. Contrôle Qualité Final</text>
+          <text x="440" y="74" fill="#94a3b8" font-size="9">Tests complets avant restitution</text>
+        </svg>
+      `;
+    }
+
+    function filterModuleView(modId) {
+      currentModuleFilter = modId;
+      renderModules();
+    }
+
+    function renderModules() {
+      const container = document.getElementById("modulesContainer");
+      if (!container) return;
+      container.innerHTML = "";
+
+      const list = currentModuleFilter === "all"
+        ? FULL_CURRICULUM
+        : FULL_CURRICULUM.filter(m => m.id === currentModuleFilter);
+
+      list.forEach(mod => {
+        const box = document.createElement("div");
+        box.className = "module-box";
+
+        const chaptersHtml = mod.chapters.map(ch => {
+          const stepsHtml = ch.steps
+            ? `<ul class="step-list">${ch.steps.map(s => `<li>${s}</li>`).join("")}</ul>`
+            : "";
+          return `
+            <div class="lesson-chapter">
+              <h4>${ch.heading}</h4>
+              <p>${ch.body}</p>
+              ${stepsHtml}
+            </div>
+          `;
+        }).join("");
+
+        box.innerHTML = `
+          <h3 style="margin:0 0 8px 0; color:var(--primary); font-size:1.15rem;">${mod.title}</h3>
+          ${getModuleSvg(mod.diagram)}
+          ${chaptersHtml}
+          <div style="margin-top:12px;">
+            <a class="btn-link btn-primary" href="${mod.youtube}" target="_blank" rel="noopener noreferrer">Voir les démonstrations vidéo YouTube du Module ${mod.id}</a>
+          </div>
+        `;
+        container.appendChild(box);
+      });
+    }
+
+    /* ACCÈS DIRECTEUR VIA PETIT ONGLET 'D' */
+    function openDirectorModal() {
+      const modal = document.getElementById("directorModal");
+      const errEl = document.getElementById("directorLoginErr");
+      const passEl = document.getElementById("directorPassInput");
+      if (errEl) errEl.textContent = "";
+      if (passEl) passEl.value = "";
+      if (modal) modal.classList.remove("hidden");
+    }
+
+    function closeDirectorModal() {
+      const modal = document.getElementById("directorModal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    function verifyDirectorLogin() {
+      const passEl = document.getElementById("directorPassInput");
+      const errEl = document.getElementById("directorLoginErr");
+      const val = (passEl ? passEl.value : "").trim();
+      const validCode = (state.directorCode || DEFAULT_DIRECTOR_CODE).trim();
+
+      if (val === validCode) {
+        directorUnlocked = true;
+        closeDirectorModal();
+        const sec = document.getElementById("directorSection");
+        if (sec) sec.classList.remove("hidden");
+        renderDirectorPanel();
+        sec.scrollIntoView({ behavior: "smooth" });
+      } else if (errEl) {
+        errEl.textContent = "Clé d'accès incorrecte.";
+      }
+    }
+
+    function closeDirectorPanel() {
+      directorUnlocked = false;
+      const sec = document.getElementById("directorSection");
+      if (sec) sec.classList.add("hidden");
+    }
+
+    function updateDirectorAccessCode() {
+      const inputEl = document.getElementById("newDirectorCodeInput");
+      const msgEl = document.getElementById("dirCodeUpdateMsg");
+      const nextCode = (inputEl ? inputEl.value : "").trim();
+      if (!nextCode) {
+        msgEl.className = "msg-err";
+        msgEl.textContent = "Veuillez saisir un nouveau code directeur.";
+        return;
+      }
+      state.directorCode = nextCode;
+      saveState();
+      inputEl.value = "";
+      msgEl.className = "msg-ok";
+      msgEl.textContent = "Le code d'accès directeur a été mis à jour.";
+    }
+
+    function sendSecretCodeToUser(index) {
+      const user = state.users[index];
+      if (!user) return;
+      const inputEl = document.getElementById("dir_code_input_" + index);
+      const code = (inputEl ? inputEl.value : "").trim();
+      if (!code) {
+        alert("Veuillez saisir un code secret dans la case vide avant d'envoyer.");
+        return;
+      }
+      user.secretCode = code;
+      user.paymentStatus = "code_sent";
+      saveState();
+      renderDirectorPanel();
+
+      const current = getCurrentUser();
+      if (current && current.username === user.username) {
+        syncStep2(current);
+      }
+      alert("Code secret envoyé à " + user.username + " : " + code);
+    }
+
+    function updateUserPasswordByDirector(index) {
+      const user = state.users[index];
+      if (!user) return;
+      const pwInput = document.getElementById("dir_pw_input_" + index);
+      const newPw = (pwInput ? pwInput.value : "").trim();
+      if (!newPw) {
+        alert("Veuillez saisir le nouveau mot de passe pour " + user.username + ".");
+        return;
+      }
+      user.password = newPw;
+      saveState();
+      renderDirectorPanel();
+      alert("Mot de passe modifié avec succès pour " + user.username + ".");
+    }
+
+    function toggleUserActivationByDirector(index) {
+      const user = state.users[index];
+      if (!user) return;
+      user.active = !user.active;
+      if (user.active) {
+        if (!user.secretCode) {
+          user.secretCode = "GSM-" + Math.floor(100000 + Math.random() * 900000);
+        }
+        user.paymentStatus = "activated";
+      } else {
+        user.paymentStatus = "pending";
+      }
+      saveState();
+      renderDirectorPanel();
+      renderView();
+    }
+
+    function renderDirectorPanel() {
+      const listEl = document.getElementById("directorUsersList");
+      if (!listEl) return;
+
+      if (!state.users.length) {
+        listEl.innerHTML = "<p>Aucun apprenti inscrit pour le moment.</p>";
+        return;
+      }
+
+      listEl.innerHTML = "";
+      state.users.forEach((u, idx) => {
+        const badgeText = u.active
+          ? "COMPTE ACTIF"
+          : (u.paymentStatus === "pending" ? "EN ATTENTE DE PAIEMENT" : (u.paymentStatus === "code_sent" ? "CODE ENVOYÉ" : "NON PAYÉ"));
+
+        const card = document.createElement("div");
+        card.className = "module-box";
+        card.innerHTML = `
+          <div><strong>Apprenti :</strong> ${u.username} • <strong>WhatsApp :</strong> ${u.phone || "-"}</div>
+          <div style="margin-top:4px;"><strong>Statut :</strong> <span class="badge">${badgeText}</span> • <strong>Réf paiement :</strong> ${u.paymentRef || "-"}</div>
+          <div style="margin-top:4px;"><strong>Mot de passe actuel :</strong> <code>${u.password}</code> • <strong>Code secret :</strong> <code>${u.secretCode || "Aucun"}</code></div>
+
+          <div class="row" style="margin-top:10px;">
+            <input id="dir_code_input_${idx}" type="text" placeholder="Saisir le code secret pour ${u.username}" value="${u.secretCode || ""}" class="col" />
+            <button type="button" class="btn-primary" onclick="sendSecretCodeToUser(${idx})">Envoyer le code à ${u.username}</button>
+          </div>
+
+          <div class="row" style="margin-top:8px;">
+            <input id="dir_pw_input_${idx}" type="text" placeholder="Nouveau mot de passe pour ${u.username}" class="col" />
+            <button type="button" class="btn-blue" onclick="updateUserPasswordByDirector(${idx})">Modifier mot de passe</button>
+            <button type="button" class="${u.active ? "btn-danger" : "btn-green"}" onclick="toggleUserActivationByDirector(${idx})">${u.active ? "Désactiver l'accès" : "Valider le compte directement"}</button>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    function renderView() {
+      const p1 = document.getElementById("page1");
+      const p2 = document.getElementById("page2");
+      const p3 = document.getElementById("page3");
+      const logoutBtn = document.getElementById("headerLogoutBtn");
+      const settingsBtn = document.getElementById("headerSettingsBtn");
+      const user = getCurrentUser();
+
+      if (!user) {
+        p1.classList.remove("hidden");
+        p2.classList.add("hidden");
+        p3.classList.add("hidden");
+        if (logoutBtn) logoutBtn.classList.add("hidden");
+        if (settingsBtn) settingsBtn.classList.add("hidden");
+        setStepPills(1);
+        return;
+      }
+
+      if (logoutBtn) logoutBtn.classList.remove("hidden");
+      if (settingsBtn) settingsBtn.classList.remove("hidden");
+
+      if (user.active === true) {
+        p1.classList.add("hidden");
+        p2.classList.add("hidden");
+        p3.classList.remove("hidden");
+        setStepPills(3);
+        switchStep3Tab("courses");
+        renderModules();
+      } else {
+        p1.classList.add("hidden");
+        p2.classList.remove("hidden");
+        p3.classList.add("hidden");
+        setStepPills(2);
+        syncStep2(user);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const sel = document.getElementById("countryLangSelect");
+      if (sel && state.region) sel.value = state.region;
+      applyTheme();
+      applyRegionLocale();
+      renderView();
+    });
+  </script>
+</body>
+</html>
